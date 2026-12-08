@@ -1,0 +1,18 @@
+[Unit]
+Description=Shiseido product photo site (Flask + Gunicorn)
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/shiseido-photo
+Environment="PATH=/home/ubuntu/shiseido-photo/.venv/bin:/usr/bin:/bin"
+# 버킷·접근 키·비밀번호는 여기 (관리자만 읽기)
+EnvironmentFile=/etc/default/flaskapp
+ExecStart=/home/ubuntu/shiseido-photo/.venv/bin/gunicorn --workers 2 --threads 4 --timeout 120 --bind 127.0.0.1:8000 app:app
+Restart=always
+RestartSec=3
+SyslogIdentifier=flaskapp
+
+[Install]
+WantedBy=multi-user.target
